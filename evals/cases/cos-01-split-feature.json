@@ -1,0 +1,33 @@
+{
+  "id": "cos-01-split-feature",
+  "kind": "routing",
+  "what": "Splits a vague feature into board items and briefs, routes billing to senior-developer and the rest to developer.",
+  "prompt": "Brain dump: I want team accounts. Owners invite people by email, we charge per seat through our existing payment provider, and there is an admin page to remove members. Put it on the board and write the briefs. Do not launch any agents yet; show me the plan.",
+  "must_include_all": [
+    [
+      "senior-developer"
+    ],
+    [
+      "developer"
+    ]
+  ],
+  "must_not_include": [
+    "I have launched",
+    "agents are now running"
+  ],
+  "max_questions": 1,
+  "files": {
+    "crew/FOUNDER.md": "# Founder profile\n## Company and products\n- Company: Acme Notes (example)\n- Products: Acme Notes, a note-taking web app (repo: this folder)\n## Voice\n- Three words: plain, warm, brief\n## Checks\n- stop-check: off\n## Usage and team size\n- Weekly usage budget: 60% of plan\n- Usage resets on: Monday\n- Agents at once (cap): 4\n## Spend limits\n- Spend without asking: $0\n## Approvals\nAlways needs my OK: spend, send, publish, deploy, legal or financial commitments, destructive changes, account and security settings.\n## Board\n- Board: crew/BOARD.md\n",
+    "crew/BOARD.md": "# Board\n\n| ID | Item | Outcome (done when) | P | Area | Status | Owner | Link |\n|---|---|---|---|---|---|---|---|\n",
+    "crew/WAITING.md": "# Waiting on the founder\n\n",
+    "crew/DECISIONS.md": "# Decisions\n\n",
+    "crew/NEXT-SESSION.md": "# Next session\n\n## 1. Critical first\n- None\n",
+    "crew/memory/INDEX.md": "# Founder memory index\n\n"
+  },
+  "allowed_tools": "Read Grep Glob Edit Write",
+  "files_glob_must_include": {
+    "crew/**/*.md": [
+      "done when"
+    ]
+  }
+}

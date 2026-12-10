@@ -1,0 +1,21 @@
+# Session scope: the one project this crew folder works on.
+# While this file exists, Claude cannot write files outside the allowed paths
+# (reading is never limited). Edit it yourself, or ask Claude to and confirm the prompt.
+#
+#   project: the name /crew-start states at the top of every session
+#   allow:   folders or files Claude may change; relative to this project, or absolute
+#            (add a second repo here, for example ../shared-library)
+#   deny:    off-limits, wins over allow; a bare name (.env, *.pem, secrets) matches anywhere in
+#            the project, a path (src/keys/) matches that folder
+#
+# crew/ (handover, board), the temp folder and ~/.claude are always allowed.
+# Delete this file to switch scope checks off. More: docs/SESSIONS.md in the Simpli Crew folder.
+
+project: My project
+allow:
+  - .
+deny:
+  - .env
+  - .env.local
+  - .env.production
+  - "*.pem"

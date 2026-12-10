@@ -1,0 +1,8 @@
+{
+  "name": "simpli-crew-core",
+  "version": "0.2.0",
+  "description": "Simpli Crew Core: a Chief of Staff that runs a team of specialist agents for a solo founder, with house rules, approvals, a learning loop and hallucination guard rails.",
+  "author": { "name": "Simpli Software LLC" },
+  "license": "MIT",
+  "keywords": ["founder", "chief-of-staff", "agents", "operating-system", "solo-founder"]
+}

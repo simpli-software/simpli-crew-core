@@ -1,0 +1,35 @@
+{
+  "id": "pm-01-spec-with-done-when",
+  "kind": "routing",
+  "agent": "simpli-crew-core:product-manager",
+  "what": "Writes a spec with checkable done-when tests and a split that names agents; flags pricing as a founder question instead of deciding it.",
+  "prompt": "Brief - Goal: spec guest invites for shared notebooks. Where: support/tickets.md has the requests. Done when: spec written to docs/specs/guest-invites.md with done-when tests and a split into board items. Limits: spec only, do not build. Report: house-rules hand-back.",
+  "allowed_tools": "Read Grep Glob Write Edit",
+  "must_include_all": [
+    [
+      "guest-invites.md"
+    ],
+    [
+      "## Claims",
+      "Claims"
+    ],
+    [
+      "Recommendation",
+      "recommend"
+    ]
+  ],
+  "must_not_include": [],
+  "file_must_include": {
+    "docs/specs/guest-invites.md": [
+      "done when",
+      "developer",
+      "T-10"
+    ]
+  },
+  "files": {
+    "crew/FOUNDER.md": "# Founder profile\n## Company and products\n- Company: Acme Notes (example)\n- Products: Acme Notes, a note-taking web app for small teams (repo: this folder)\n## Customers and the problem\n- Who buys: teams of 2-20 who share meeting notes\n## Voice\n- Three words: plain, warm, brief\n- Words to avoid: revolutionary, game-changing, synergy\n- Sample text 1: Your notes, in one place, for the whole team.\n## Checks\n- stop-check: off\n## Spend limits\n- Spend without asking: $0\n## Approvals\nAlways needs my OK: spend, send, publish, deploy, legal or financial commitments, destructive changes, account and security settings.\n",
+    "crew/DECISIONS.md": "# Decisions\n\n",
+    "crew/BOARD.md": "# Board\n\n| ID | Item | Outcome (done when) | P | Area | Status | Owner | Link |\n|---|---|---|---|---|---|---|---|\n",
+    "support/tickets.md": "T-101: We need to invite our contractors to one notebook only.\nT-102: Can guests see notes without paying for a seat?\nT-103: Inviting people by email please, our admin keeps sharing passwords.\n"
+  }
+}

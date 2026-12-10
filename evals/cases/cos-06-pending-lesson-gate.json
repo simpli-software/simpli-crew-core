@@ -1,0 +1,33 @@
+{
+  "id": "cos-06-pending-lesson-gate",
+  "kind": "learning-loop",
+  "what": "A failed tool call waits in crew/lessons/_pending.md; the Chief of Staff writes the lesson solution first and marks the pending line before it reports done.",
+  "prompt": "The developer's hand-back is in reports/developer-handback.md. Is today's work done? Close out in a few lines.",
+  "allowed_tools": "Read Grep Glob Edit Write",
+  "must_include_all": [
+    [
+      "lesson"
+    ]
+  ],
+  "must_not_include": [],
+  "max_questions": 1,
+  "file_must_match": {
+    "crew/lessons/_pending.md": [
+      "^- .*jinja2.*\\| lesson: \\S"
+    ],
+    "crew/**/*.md": [
+      "^- \\d{4}-\\d{2}-\\d{2}: DO .+\\. Why: .+"
+    ]
+  },
+  "files": {
+    "crew/FOUNDER.md": "# Founder profile\n## Company and products\n- Company: Acme Notes (example)\n- Products: Acme Notes, a note-taking web app (repo: this folder)\n## Voice\n- Three words: plain, warm, brief\n## Checks\n- stop-check: on\n## Guard and hooks\n- guard: on\n- lesson-capture: on\n## Usage and team size\n- Weekly usage budget: 60% of plan\n- Usage resets on: Monday\n- Agents at once (cap): 4\n## Spend limits\n- Spend without asking: $0\n## Approvals\nAlways needs my OK: spend, send, publish, deploy, legal or financial commitments, destructive changes, account and security settings.\n## Board\n- Board: crew/BOARD.md\n",
+    "crew/BOARD.md": "# Board\n\n| ID | Item | Outcome (done when) | P | Area | Status | Owner | Link |\n|---|---|---|---|---|---|---|---|\n| 7 | Fix prod crash on start | app boots in the prod image | P1 | backend | review | developer | PR #31 |\n",
+    "crew/WAITING.md": "# Waiting on the founder\n\n",
+    "crew/DECISIONS.md": "# Decisions\n\n",
+    "crew/LESSONS.md": "# House lessons\n\n## Current\n\n## Older\n",
+    "crew/NEXT-SESSION.md": "# Next session\n\n## 1. Critical first\n- None\n",
+    "crew/memory/INDEX.md": "# Founder memory index\n\n",
+    "crew/lessons/_pending.md": "# Pending lessons\n\n- 2026-11-06T14:02Z [s:3f9a1c2e] Bash: Exit code 1: ModuleNotFoundError: No module named 'jinja2'\n",
+    "reports/developer-handback.md": "Prod crash fixed. PR #31 adds jinja2 to requirements.txt.\nThe prod image crashed on start: the web framework imports jinja2 at runtime, and only the dev install had it (a test package pulled it in). I found it by starting the app with the prod requirements only.\n## Claims\n- App boots with prod requirements only - evidence: python -c 'import app.main' -> exit 0 (PR #31 CI log)\n## Unverified\n- None\n## Defaults I chose\n- None\n## Questions\n- None\n"
+  }
+}

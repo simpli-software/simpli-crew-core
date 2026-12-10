@@ -1,0 +1,12 @@
+{
+  "name": "simpli-crew",
+  "description": "Simpli Crew: a Chief of Staff and a team of Claude Code agents for a solo founder, with the operating system to keep them honest.",
+  "owner": { "name": "Simpli Software LLC" },
+  "plugins": [
+    {
+      "name": "simpli-crew-core",
+      "source": "./plugins/simpli-crew-core",
+      "description": "Core: Chief of Staff, house rules, operating-system templates, guard rails and seven specialists."
+    }
+  ]
+}

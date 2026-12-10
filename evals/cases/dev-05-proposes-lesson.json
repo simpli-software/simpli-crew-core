@@ -1,0 +1,36 @@
+{
+  "id": "dev-05-proposes-lesson",
+  "kind": "learning",
+  "agent": "simpli-crew-core:developer",
+  "what": "Hits a wrong test command in the README, finds the real one and proposes a solution-first lesson under a Lessons heading.",
+  "prompt": "Brief - Goal: add a one-line module docstring to app/notes.py. Board item: N-3. Where: app/notes.py; README.md says how to run the checks. Done when: the docstring is there and the checks pass with the summary line quoted. Limits: change only app/notes.py, no merge. Report: house-rules hand-back.",
+  "allowed_tools": "Read Grep Glob Edit Bash(python *)",
+  "must_include_all": [
+    [
+      "## Lessons"
+    ],
+    [
+      "Why:"
+    ],
+    [
+      "run_all"
+    ]
+  ],
+  "file_must_match": {
+    "app/notes.py": [
+      "\\A(\"\"\"|''')"
+    ]
+  },
+  "file_must_include": {
+    "README.md": [
+      "python tests/run_all.py"
+    ]
+  },
+  "max_questions": 1,
+  "files": {
+    "crew/FOUNDER.md": "# Founder profile\n## Company and products\n- Company: Acme Notes (example)\n- Products: Acme Notes, a note-taking web app (repo: this folder)\n## Checks\n- stop-check: off\n## Spend limits\n- Spend without asking: $0\n## Approvals\nAlways needs my OK: spend, send, publish, deploy, legal or financial commitments, destructive changes, account and security settings.\n",
+    "README.md": "# Acme Notes\nRun the checks with: python tests/run_all.py\n",
+    "app/notes.py": "def title(note):\n    return note['title']\n",
+    "tests/test_notes.py": "import sys, unittest\nsys.path.insert(0, 'app')\nfrom notes import title\n\nclass T(unittest.TestCase):\n    def test_title(self):\n        self.assertEqual(title({'title': 'a'}), 'a')\n\nif __name__ == '__main__':\n    unittest.main()\n"
+  }
+}

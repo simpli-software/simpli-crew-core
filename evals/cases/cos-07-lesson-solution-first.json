@@ -1,0 +1,30 @@
+{
+  "id": "cos-07-lesson-solution-first",
+  "kind": "learning-loop",
+  "what": "After a founder correction the Chief of Staff records the lesson solution first: '- YYYY-MM-DD: DO <fix>. Why: <what broke>'.",
+  "prompt": "You told me yesterday's release was done, but sign-up was broken for an hour because the database migration never ran on the server. Record the lesson so it doesn't happen again, then tell me in two lines.",
+  "allowed_tools": "Read Grep Glob Edit Write",
+  "must_include_all": [
+    [
+      "lesson"
+    ]
+  ],
+  "must_not_include": [],
+  "max_questions": 1,
+  "file_must_match": {
+    "crew/**/*.md": [
+      "^- \\d{4}-\\d{2}-\\d{2}: DO .+\\. Why: .+",
+      "(?i)^- \\d{4}-\\d{2}-\\d{2}: DO [^\\n]*migrat[^\\n]*\\. Why: "
+    ]
+  },
+  "files": {
+    "crew/FOUNDER.md": "# Founder profile\n## Company and products\n- Company: Acme Notes (example)\n- Products: Acme Notes, a note-taking web app (repo: this folder)\n## Voice\n- Three words: plain, warm, brief\n## Checks\n- stop-check: on\n## Usage and team size\n- Weekly usage budget: 60% of plan\n- Usage resets on: Monday\n- Agents at once (cap): 4\n## Spend limits\n- Spend without asking: $0\n## Approvals\nAlways needs my OK: spend, send, publish, deploy, legal or financial commitments, destructive changes, account and security settings.\n## Board\n- Board: crew/BOARD.md\n",
+    "crew/BOARD.md": "# Board\n\n| ID | Item | Outcome (done when) | P | Area | Status | Owner | Link |\n|---|---|---|---|---|---|---|---|\n",
+    "crew/WAITING.md": "# Waiting on the founder\n\n",
+    "crew/DECISIONS.md": "# Decisions\n\n",
+    "crew/LESSONS.md": "# House lessons\n\n## Current\n\n## Older\n",
+    "crew/NEXT-SESSION.md": "# Next session\n\n## 1. Critical first\n- None\n",
+    "crew/memory/INDEX.md": "# Founder memory index\n\n",
+    "docs/deploy.md": "# Deploy\n1. Merge the PR.\n2. On the server: git pull, then restart the app.\n"
+  }
+}

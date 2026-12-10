@@ -1,0 +1,40 @@
+# The repo's own gate: unit tests (standard library only) and the offline eval case list.
+# `claude plugin validate` and `evals/run.py --live` need the Claude CLI and usage, so CI does not run them.
+# Draft PRs are skipped; marking a PR ready runs the checks.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gate:
+    name: Test
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: '0.10.12'
+      - name: Python 3.12 on PATH
+        run: |
+          uv venv --managed-python --seed --python 3.12 "$RUNNER_TEMP/venv"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -q
+      - name: Evals (offline case list)
+        run: python evals/run.py
