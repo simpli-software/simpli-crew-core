@@ -40,7 +40,14 @@ It also works for agents that are not Claude Code (templates and process only, n
 
 ## Install
 
-From a clone of this repository:
+Option 1, straight from GitHub (no clone; installs what is on the default branch):
+
+```
+claude plugin marketplace add simpli-software/simpli-crew-core
+claude plugin install simpli-crew-core@simpli-crew
+```
+
+Option 2, from a clone of this repository:
 
 ```
 claude plugin marketplace add <path to your clone>

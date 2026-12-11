@@ -5,7 +5,7 @@ the Chief of Staff. It plans the work, hands each job to the right specialist, c
 result, and tells you what is done and what it needs from you. You stay in charge of anything
 that costs money, reaches a customer or is hard to undo.
 
-This page explains the whole workflow in plain words. Setup steps are in `INSTALL.md`.
+This page explains the whole workflow in plain words. Setup steps are in the Install section of the [README](../README.md#install), or in [INSTALL-FOR-AI-AGENTS.md](../INSTALL-FOR-AI-AGENTS.md) if you want your AI agent to do it.
 
 ## The short version
 

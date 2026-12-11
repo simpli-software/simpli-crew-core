@@ -26,7 +26,7 @@ Where each one lives in this repo:
   plugin.
 - **template** means a file under [templates/agents/](templates/agents/) with `{{PLACEHOLDER}}`
   values to fill in and copy into your project's `.claude/agents/`.
-- **no template in this repo yet** means the role exists in the roster but you write your own.
+  Design, marketing and media roles are in the subfolders `design/`, `marketing/` and `media/`.
 
 ### Planning and judgement
 
@@ -42,7 +42,7 @@ Where each one lives in this repo:
 | Builder | sonnet | Takes one clear brief and returns a pushed branch and a draft pull request. Fixes failed checks and review comments. Never merges or deploys. | plugin: `developer` |
 | Senior developer | opus | Designs and reviews judgement-heavy work: logins, tenancy (keeping each customer's data apart), migrations, payments, public endpoints. Applies fixes only when asked. | plugin: `senior-developer`; template: `senior-reviewer.md` |
 | Build-error resolver | sonnet | Fixes failing checks on an open branch with the smallest change that works. Stops after two failed attempts. | template: `build-error-fixer.md` |
-| Local-model builder | sonnet | Gives routine, well-specified tasks such as screens or first-draft tests to a locally hosted model, then reviews the result. Not for logins or money. | no template in this repo yet |
+| Local-model builder | sonnet | Gives routine, well-specified tasks such as screens or first-draft tests to a locally hosted model, then reviews the result. Not for logins or money. | template: `local-model-builder.md` |
 | Test runner | sonnet | Runs the full test suites and returns failures only. Use after backend changes and before a merge. | plugin: `test-runner` |
 
 ### Checking code
@@ -69,55 +69,55 @@ Where each one lives in this repo:
 
 ### Design and front end
 
-Front-end work only, never backend. No template in this repo yet for any of these.
+Front-end work only, never backend. Templates are in `templates/agents/design/`.
 
-| Role | Tier | Job |
-|---|---|---|
-| UI/UX designer | opus | Layout, user flows, type, colour and motion. Hands a build-ready design to the developer. |
-| Front-end developer | sonnet | Builds pages from the design and copy, to web standards. |
-| Brand designer | sonnet | Logos, brand systems, social graphics and print. |
-| Design reviewer | opus | Tests and advises, never fixes. Returns PASS, or only the failed rules, each tagged with who must fix it. |
-| Graphic designer | sonnet | Logos, icons, ad graphics and print for anything outside app or site layout. |
+| Role | Tier | Job | Where |
+|---|---|---|---|
+| UI/UX designer | opus | Layout, user flows, type, colour and motion. Hands a build-ready design to the developer. | template: `design/ui-ux-designer.md` |
+| Front-end developer | sonnet | Builds pages from the design and copy, to web standards. | template: `design/frontend-developer.md` |
+| Brand designer | sonnet | Logos, brand systems, social graphics and print. | template: `design/brand-designer.md` |
+| Design reviewer | opus | Tests and advises, never fixes. Returns PASS, or only the failed rules, each tagged with who must fix it. | template: `design/design-reviewer.md` |
+| Graphic designer | sonnet | Logos, icons, ad graphics and print for anything outside app or site layout. | template: `design/graphic-designer.md` |
 
 ### Writing and marketing
 
-Writing roles draft with the smallest tier at high effort. The lead checks every line. The plugin's
-`copywriter` covers customer-facing words in general; the roles below are the finer split.
-No template in this repo yet for any of these.
+Writing roles draft with the smallest tier at high effort. The lead checks every line and every fact.
+The plugin's `copywriter` covers customer-facing words in general; the roles below are the finer
+split. Templates are in `templates/agents/marketing/`.
 
-| Role | Tier | Job |
-|---|---|---|
-| Marketing copywriter | haiku | Social posts, emails and ad copy in each product's voice, from the live facts. Never publishes. |
-| Marketing reviewer | opus | Checks copy and graphics against the marketing playbook. Returns PASS or a revamp list. |
-| Funnel builder | sonnet | Sales pages, order bumps and follow-up emails. Uses real scarcity only and runs a compliance check first. Never merges. |
-| Social publisher | sonnet | Loads approved posts into the scheduler as drafts. Never publishes. |
-| Persona walkthrough | sonnet | Simulated-user read of a page or funnel. It is a simulation, not user data. |
-| Site copywriter | haiku | Site words in the client's voice, sized to the design's slots. |
-| Proposal writer | haiku | Turns discovery notes into a scoped web-design proposal. Never invents prices. |
+| Role | Tier | Job | Where |
+|---|---|---|---|
+| Marketing copywriter | haiku | Social posts, emails and ad copy in each product's voice, from the live facts. Never publishes. | template: `marketing/marketing-copywriter.md` |
+| Marketing reviewer | opus | Checks copy and graphics against the marketing playbook. Returns PASS or a revamp list. | template: `marketing/marketing-reviewer.md` |
+| Funnel builder | sonnet | Sales pages, order bumps and follow-up emails. Uses real scarcity only and runs a compliance check first. Never merges. | template: `marketing/funnel-builder.md` |
+| Social publisher | sonnet | Loads approved posts into the scheduler as drafts. Never publishes. | template: `marketing/social-publisher.md` |
+| Persona walkthrough | sonnet | Simulated-user read of a page or funnel. It is a simulation, not user data. | template: `marketing/persona-walkthrough.md` |
+| Site copywriter | haiku | Site words in the client's voice, sized to the design's slots. | template: `marketing/site-copywriter.md` |
+| Proposal writer | haiku | Turns discovery notes into a scoped web-design proposal. Never invents prices. | template: `marketing/proposal-writer.md` |
 
 ### Research and media
 
-No template in this repo yet for any of these.
+Templates are in `templates/agents/media/`.
 
-| Role | Tier | Job |
-|---|---|---|
-| Creative director | sonnet | Owns a video series' tone, plan and episode arc, and briefs the writers. |
-| Story historian | sonnet | Builds a dated, sourced timeline from the record. Never invents facts. |
-| Screenwriter | haiku | Turns the timeline into episode outlines and scripts. |
-| Explainer writer | haiku | Turns technical ideas into plain-language narration. |
-| Interview producer | haiku | Question lists that avoid leading questions, consent checklists and follow-ups. |
-| Fact-checker | sonnet | Grades each claim against its source. Never rewrites copy. |
-| Series producer | sonnet | Keeps the schedule, status board, risks and costs in whole cents. Never spends money. |
-| Video packager | sonnet | Titles, chapters and descriptions for a finished episode. Never uploads. |
-| Faceless video producer | sonnet | Runs one short-form episode from script to delivery. |
-| Video editor | session's model | Edits real footage, from logging and cuts to captions and final files. |
+| Role | Tier | Job | Where |
+|---|---|---|---|
+| Creative director | sonnet | Owns a video series' tone, plan and episode arc, and briefs the writers. | template: `media/creative-director.md` |
+| Story historian | sonnet | Builds a dated, sourced timeline from the record. Never invents facts. | template: `media/story-historian.md` |
+| Screenwriter | haiku | Turns the timeline into episode outlines and scripts. | template: `media/screenwriter.md` |
+| Explainer writer | haiku | Turns technical ideas into plain-language narration. | template: `media/explainer-writer.md` |
+| Interview producer | haiku | Question lists that avoid leading questions, consent checklists and follow-ups. | template: `media/interview-producer.md` |
+| Fact-checker | sonnet | Grades each claim against its source. Never rewrites copy. | template: `media/fact-checker.md` |
+| Series producer | sonnet | Keeps the schedule, status board, risks and costs in whole cents. Never spends money. | template: `media/series-producer.md` |
+| Video packager | sonnet | Titles, chapters and descriptions for a finished episode. Never uploads. | template: `media/video-packager.md` |
+| Short-video producer | sonnet | Runs one short-form faceless episode from script to delivery. | template: `media/short-video-producer.md` |
+| Video editor | sonnet | Edits real footage, from logging and cuts to captions and final files. | template: `media/video-editor.md` |
 
 ### Managing a long job
 
 | Role | Tier | Job | Where |
 |---|---|---|---|
-| Session manager | session's model | Runs a long, many-part job as one managed piece. Holds one goal and checks results before reporting. | template: `session-manager.md`; plugin: `chief-of-staff` for a solo founder's whole board |
-| Admin assistant | session's model | Triages the inbox, drafts replies, keeps a follow-up list and writes a daily brief. Never sends. | plugin: `support-agent` covers customer tickets; no template in this repo yet for the inbox role |
+| Session manager | sonnet | Runs a long, many-part job as one managed piece. Holds one goal and checks results before reporting. | template: `session-manager.md`; plugin: `chief-of-staff` for a solo founder's whole board |
+| Admin assistant | haiku | Triages the inbox, drafts replies, keeps a follow-up list and writes a daily brief. Never sends. | template: `admin-assistant.md`; plugin: `support-agent` covers customer tickets |
 
 The plugin also ships `product-manager`, which turns vague ideas into short specs with checkable
 done-when tests before anyone builds.

@@ -12,7 +12,7 @@ This repository, Simpli Crew Core, has three parts. You can install any of them.
 | Part | What it is | What it changes in the project |
 |---|---|---|
 | The plugin | `plugins/simpli-crew-core/`: eight ready agents, a few commands, and hooks that block pushes to main, force pushes, printing `.env` files and secret-looking writes. Claude Code only. | Adds a plugin to the Claude Code settings of the scope you choose (project or user). Nothing else until your human runs the commands. |
-| Agent templates | `process/templates/agents/*.md`: generic agent definitions with `{{PLACEHOLDER}}` values. Plain Markdown. | Copies chosen files into the project's `.claude/agents/`, with every placeholder filled in. |
+| Agent templates | `process/templates/agents/**/*.md` (the top folder plus `design/`, `marketing/` and `media/`): generic agent definitions with `{{PLACEHOLDER}}` values. Plain Markdown. | Copies chosen files into the project's `.claude/agents/`, with every placeholder filled in. |
 | The process | `process/`: pull-request, review, deploy, session and lessons guides, a PR template and a session card. Plain Markdown. | Copies the PR template to `.github/pull_request_template.md`, the session card to a docs folder, and optionally adds a rules block to the project's `CLAUDE.md` or `AGENTS.md`. |
 
 The roster of roles is in `process/agents.md`. If you are not Claude Code, skip to
@@ -29,8 +29,8 @@ recommended answer, and write the answers down.
 2. **OK to install the plugin?** Say what it does (section 0). Offer two scopes: `project` (only
    this project; recommended) or `user` (all their projects; this changes their user-level Claude
    Code settings). Wait for a clear yes.
-3. **Which templates?** List the files in `process/templates/agents/` and say what each is for
-   (`process/agents.md`). Recommended to start: `test-analyzer`, `senior-reviewer`,
+3. **Which templates?** List the files in `process/templates/agents/` and its `design/`,
+   `marketing/` and `media/` subfolders, and say what each is for (`process/agents.md`). Recommended to start: `test-analyzer`, `senior-reviewer`,
    `plan-reviewer`, `build-error-fixer`. Add the others when a real need shows up.
 4. **The project's commands:** the test command for one area or file, the full lint command, the
    type-check command, the build command, and the file names for the project's README or code map,
@@ -99,10 +99,34 @@ claude plugin validate ./plugins/simpli-crew-core
 
 Check: both report that validation passed. If one fails, stop and show your human the message.
 
-Then run the install exactly as `README.md` gives it. Run both from your project folder. The
-default scope is `user`, which changes your human's user-level settings; if they chose `project`,
-add `--scope project` to both commands (the flag is listed by `claude plugin install --help` and
-`claude plugin marketplace add --help`).
+Then install, exactly as `README.md` gives it. Run these from your project folder. Both options
+default to scope `user`, which changes your human's user-level settings; if they chose `project`,
+add `--scope project` to both commands of the option you use (the flag is listed by
+`claude plugin install --help` and `claude plugin marketplace add --help`).
+
+Option 1 (first choice), straight from GitHub. This installs what is on the repository's default
+branch, which may be newer or older than your clone.
+
+```
+claude plugin marketplace add simpli-software/simpli-crew-core
+```
+
+```
+claude plugin install simpli-crew-core@simpli-crew
+```
+
+For project scope instead:
+
+```
+claude plugin marketplace add simpli-software/simpli-crew-core --scope project
+```
+
+```
+claude plugin install simpli-crew-core@simpli-crew --scope project
+```
+
+Option 2, from your clone (use it if Option 1 fails, or your human wants exactly the commit you
+cloned):
 
 ```
 claude plugin marketplace add <path to your clone>
@@ -128,11 +152,13 @@ Verify:
 claude plugin list
 ```
 
-Check: the output lists `simpli-crew-core` as enabled. A project-scope install writes the clone's
-path into the project's `.claude/settings.json`. That path is specific to this machine, so tell your
-human not to commit that file as it stands. If it is missing: run
+Check: the output lists `simpli-crew-core` as enabled. A project-scope install writes the
+marketplace source into the project's `.claude/settings.json`: with Option 1 that is the GitHub
+name (safe to share with the team), with Option 2 it is the clone's local path, which is specific to
+this machine, so tell your human not to commit that file as it stands. If the plugin is missing: run
 `claude plugin marketplace list` and check the marketplace `simpli-crew` is there; if not, re-run
-the `marketplace add` with the correct clone path. If the install is refused or asks for
+`marketplace add`. If Option 1 fails (for example the clone step cannot reach GitHub), report the
+error line to your human and use Option 2. If the install is refused or asks for
 confirmation you cannot give, stop and tell your human.
 
 ## 5. Steps only your human can run
@@ -164,10 +190,15 @@ Work inside the project folder. Do not edit the clone's files.
 mkdir -p .claude/agents
 ```
 
-2. Copy only the agent files your human chose. Example for one file (repeat per file):
+2. Copy only the agent files your human chose, each straight into `.claude/agents/` (no
+   subfolders; every template name is unique). Examples (repeat per file):
 
 ```
 cp <clone>/process/templates/agents/test-analyzer.md .claude/agents/test-analyzer.md
+```
+
+```
+cp <clone>/process/templates/agents/design/ui-ux-designer.md .claude/agents/ui-ux-designer.md
 ```
 
 3. Replace every `{{PLACEHOLDER}}` in each copied file with a real value, using your file editor.
@@ -206,6 +237,29 @@ cp <clone>/process/templates/agents/test-analyzer.md .claude/agents/test-analyze
 | `{{IN_SCOPE_TARGETS}}` | The systems and domains your human owns and authorises security testing on |
 | `{{DAILY_PROBE_BUDGET}}` | The most the vendor prober may spend per day, in plain money, set by your human |
 | `{{PROBE_LOG}}` | The file that records each vendor probe and its cost |
+| `{{DESIGN_SPEC}}` | The written design rules the design reviewer judges against (a file path) |
+| `{{BRAND_GUIDE}}` | The brand guidelines file or folder |
+| `{{REFERENCE_DOC}}` | The file listing the practice sources and standards agents should cite |
+| `{{INSPIRATION_LIST}}` | Where the owner's design inspiration sources are listed (a file path or list) |
+| `{{REVIEW_LESSONS}}` | The running log of review findings and patterns (create an empty file if there is none) |
+| `{{IMAGE_TOOL}}` | The image generator the owner approves, or `none`; any paid use needs the owner's approval each time |
+| `{{VIDEO_TOOL}}` | The video or motion-graphics tool the owner approves, or `none` |
+| `{{VOICE_TOOL}}` | The narration or voice tool the owner approves, or `none` |
+| `{{SCHEDULER}}` | The social scheduling tool, used for drafts only, or `none` |
+| `{{PLAYBOOK}}` | The marketing playbook file (hard rules and channel standards) |
+| `{{VOICE_GUIDE}}` | The file describing the product's or client's voice |
+| `{{EXAMPLES_DOC}}` | A file of good examples for the copy type |
+| `{{REVIEW_STANDARDS}}` | The checklist file the marketing reviewer uses per piece type |
+| `{{LIVE_SITE}}` | The address of the live site facts must be checked against |
+| `{{WORK_DIR}}` | The folder where drafts and batches are saved |
+| `{{CALENDAR_DIR}}` | The folder holding the content calendar files |
+| `{{FUNNEL_GUIDE}}` | The file with funnel structure, real-scarcity rules and the pre-launch checklist |
+| `{{RECORD_SOURCES}}` | The places the story historian may read: repos, logs, notes, transcripts (paths) |
+| `{{EDITING_STANDARDS}}` | The file with loudness, delivery and caption standards for video |
+| `{{LOCAL_TRANSCRIBE_COMMAND}}` | The local speech-to-text command |
+| `{{TRACKER_FILE}}` | The admin assistant's follow-up tracker file |
+| `{{LOCAL_MODEL_COMMAND}}` | The command that hands a brief to the locally hosted model |
+| `{{LOCAL_MODEL_STATUS_COMMAND}}` | The command that says whether the local model machine is idle |
 
 Some templates also have a `model:` line. It must stay one of `opus`, `sonnet` or `haiku`. For
 `architect`, use the largest model you have, and your human must approve each use.
