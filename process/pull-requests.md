@@ -32,8 +32,26 @@ first. Target one or two CI runs per PR. Never push "to see what CI says".
 6. A senior review for auth, tenancy, migrations, payments, money display and public endpoints,
    with its findings resolved or recorded.
 7. Every changed behaviour has a test that fails without the change.
+8. A `Proved on:` line (see below) for every PR that changes behaviour.
 
 Fill every heading of the PR template. Write "None" instead of deleting a heading.
+
+## Proved on the real thing
+
+Every PR that changes behaviour has a line under "Tests and gates":
+
+`Proved on: <where it ran end to end and what was exercised>`
+
+Where means a local stack with test data, staging, a vendor's test mode, or the live site read-only.
+Or write `not yet`, with what is missing and who owns that open check. Never write "ready" on unit
+tests alone, and never describe a run you did not do.
+
+On a new platform, vendor or integration, the first slice runs on the real target before the
+second feature is built. If the target is not available, tell the owner on day one, and stack at
+most three PRs on unverified assumptions without the owner's OK. After a production deploy of a
+behaviour change, exercise the change on production (read-only or test mode; never a real charge,
+message or customer-visible action without the owner's OK) and record what was checked in the
+deploy log.
 
 ## Scoped fixes
 
@@ -67,6 +85,18 @@ stray TODOs.
 - A merge script (see `templates/merge-when-green.sh`) should refuse drafts, wait for checks,
   and merge only with the head commit it checked.
 - Only the owner can override a blocking automated review, with a recorded reason.
+
+## Public repos and identity
+
+Commits use the project's or company's identity, never a personal address. Do not pass a different
+`--author`. Before the first push to a public repo, and before a private repo is made public,
+check:
+
+`git log --format='%ae %ce' | sort -u`
+
+It should show only the project identity and the code host's own addresses. Then read the whole
+diff for personal names, email addresses, internal hostnames, local paths, tokens and internal
+notes. Put the result of both checks in the PR body.
 
 ## Pin CI actions
 

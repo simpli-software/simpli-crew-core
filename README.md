@@ -6,6 +6,13 @@ ships a general engineering process you can copy (see [process/](process/README.
 
 Version 0.2.0 (beta). MIT licence.
 
+## Have your AI agent set it up
+
+Give your AI coding agent this repository and say "set this up for me". It follows
+[INSTALL-FOR-AI-AGENTS.md](INSTALL-FOR-AI-AGENTS.md): it asks you a few questions, installs the
+plugin with your OK, and copies the agent templates and pull-request template into your project.
+It also works for agents that are not Claude Code (templates and process only, no plugin).
+
 ## What it is
 
 - **Agents:** chief-of-staff, product-manager, developer, test-runner, senior-developer,
@@ -22,6 +29,8 @@ Version 0.2.0 (beta). MIT licence.
   own Claude usage.
 - **Process:** [process/](process/README.md), a reusable pull-request, review, deploy, handover
   and lessons process with agent templates.
+- **Roster:** [process/agents.md](process/agents.md), every agent role, where it lives in this
+  repo and how work moves through them.
 
 ## Requirements
 
