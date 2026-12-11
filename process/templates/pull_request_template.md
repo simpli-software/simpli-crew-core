@@ -18,10 +18,13 @@
 
 ## Tests and gates
 <!-- Counts and results per check. New tests added for this change.
-     Local gate: <head short sha> <what ran, counts> passed -->
+     Local gate: <head short sha> <what ran, counts> passed
+     Proved on: <where it ran end to end and what was exercised, or "not yet": what is missing and who owns it> -->
 
 ## Review
-<!-- Senior review done? Findings and how they were resolved. Or why not needed. -->
+<!-- Senior review done? Findings and how they were resolved. Or why not needed.
+     Public repo: result of `git log --format='%ae %ce' | sort -u` and the diff check
+     (no personal names, emails, internal hostnames, local paths, tokens or internal notes). -->
 
 ## Deploy and rollback
 <!-- Live app? Downtime, backup step, order of steps, rollback.

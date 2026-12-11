@@ -10,7 +10,8 @@
 | `plugins/simpli-crew-core/templates/` | What `crew_init.py` copies into a project's `crew/` folder |
 | `evals/` | Scenario cases (`cases/*.json`) and the runner `run.py` (offline by default; `--live` costs usage) |
 | `tests/` | Unit tests for scripts, hooks, evals and plugin layout |
-| `process/` | The reusable engineering process: guides and templates (not loaded by the plugin) |
+| `process/` | The reusable engineering process: guides, the agent roster (`agents.md`) and templates, including generic agent templates in `templates/agents/` (not loaded by the plugin) |
+| `INSTALL-FOR-AI-AGENTS.md` | Step-by-step install instructions written for a reader's own AI coding agent |
 | `docs/` | How it works, sessions guide |
 
 ## Gate

@@ -22,6 +22,19 @@ fresh final review with a new reviewer who is given only the repo, the PR and th
 not the earlier findings. Why: a reviewer who has read the earlier conclusions tends to confirm
 them.
 
+## Right-sized checks
+
+Match the routine to the change. When unsure, use the heavier row.
+
+| Change | Checks |
+|---|---|
+| Auth, tenancy, migrations, payments, money display, public endpoints | The full routine above, always. |
+| Other behaviour changes (including identifier renames, config and CI) | Gate, CI and the test analyzer, plus a review when the lead or the test analysis asks for one. |
+| Docs, comments and images only (no code, config, manifest or workflow file) | Gate and CI. The lead reads the whole diff. No test analyzer, no review. |
+
+One batched fix round and one re-check per PR. In a stack of PRs, re-check only the PRs the fix
+touched.
+
 ## Rules for every reviewer
 
 - Review the diff, read surrounding code only where a change needs it.

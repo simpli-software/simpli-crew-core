@@ -9,6 +9,7 @@ For any multi-step task, write one small file before the first real action (temp
 `templates/session-card.md`):
 
 ```
+OWNER:      one name: a session by title, or an agent type
 GOAL:       one sentence, the outcome the owner asked for
 DONE WHEN:  an observable finish line
 PLAN:       numbered steps, each ending in something checkable
@@ -42,6 +43,16 @@ Keep it under about 40 lines. Rewrite it, do not append. Skip it for one-shot qu
 After each step, mark it done, move any fact that still matters into KNOWN, delete the rest.
 Keep conclusions and where the source is (path:line, issue number), never dumps. Send large
 reads to a subagent so only its conclusion enters your context.
+
+## Owner and handoffs
+
+Every piece of work has one owner, named exactly (a session by title, or an agent type) on the
+`OWNER:` line of the session card and in status reports. If a word could name two things (for
+example "the developer" for a session and for an agent), say in one line which one you mean and
+carry on.
+
+A handoff counts only when the receiver acknowledges it. With no reply by your next check (30
+minutes at most), you still own the work: carry on or tell the owner, never wait.
 
 ## Delegation briefs
 

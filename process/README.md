@@ -42,13 +42,22 @@ brief -> draft PR -> local gate -> test analyzer -> senior review -> (DB review)
   never ship to customers.
 - **Short reports** because long ones fill the coordinator's context and force early handovers.
 - **Hard stops for the owner** because some mistakes cannot be undone with a revert.
+- **Proved on the real thing** because passing unit tests says the code matches the tests, not
+  that the feature works. Every behaviour change says where it ran end to end.
+- **One named owner** because work with two owners, or none, is dropped. A handoff counts only
+  when the receiver acknowledges it.
+- **Checks sized to the change** so the full routine goes where a mistake is costly, and docs-only
+  changes do not wait on it.
+- **Public repos get an identity check** before the first push, because a commit cannot be quietly
+  taken back once it is public.
 
 ## Contents
 
 | File | What it covers |
 |---|---|
-| [pull-requests.md](pull-requests.md) | Branches, commits, PR body, gates, scoped fixes, merging |
-| [review.md](review.md) | The review sequence and what each reviewer checks |
+| [agents.md](agents.md) | The full roster of agent roles, where each one lives, who does each step |
+| [pull-requests.md](pull-requests.md) | Branches, commits, PR body, gates, proof on the real thing, scoped fixes, merging, public repos |
+| [review.md](review.md) | The review sequence, right-sized checks, and what each reviewer checks |
 | [deploy.md](deploy.md) | Predeploy review, preflight, live run, rollback, hard stops |
 | [sessions.md](sessions.md) | Session card and goal lock, delegation briefs, short reports, handovers |
 | [lessons.md](lessons.md) | The lessons loop: every error becomes a rule |
@@ -59,6 +68,8 @@ brief -> draft PR -> local gate -> test analyzer -> senior review -> (DB review)
 
 1. Copy `templates/pull_request_template.md` to `.github/pull_request_template.md`.
 2. Copy the agent files you want into `.claude/agents/` and replace every `{{placeholder}}`.
+   [agents.md](agents.md) lists the roles; an AI agent can do this for you, see
+   [INSTALL-FOR-AI-AGENTS.md](../INSTALL-FOR-AI-AGENTS.md).
 3. Write down your hard stops (see [deploy.md](deploy.md)) in the file your agents read first.
 4. Start a lessons file (see [lessons.md](lessons.md)).
 

@@ -1,3 +1,4 @@
+OWNER: <one name: a session by title, or an agent type>
 GOAL: <one sentence: the outcome the owner asked for>
 DONE WHEN: <observable finish line: a file exists, a test passes, the owner approves X>
 PLAN: (committed; numbered; each step ends in something checkable)
